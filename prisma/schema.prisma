@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @db.Uuid
+  email      String   @unique
+  name       String?
+  title      String?
+  company    String?
+  industry   String?
+  interests  String[] @db.Text
+  avatarUrl  String?
+  createdAt  DateTime @default(now())
+
+  eventUsers EventUser[]
+  points     PointsLedger[]
+  redemptions Redemption[]
+}
+
+model Event {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String
+  startDate  DateTime
+  endDate    DateTime
+  branding   Json?
+  pointRules Json?
+  createdAt  DateTime @default(now())
+
+  eventUsers  EventUser[]
+  connections Connection[]
+  rewards     Reward[]
+  points      PointsLedger[]
+  redemptions Redemption[]
+}
+
+model EventUser {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @db.Uuid
+  eventId          String   @db.Uuid
+  qrCode           String
+  profileSnapshot  Json
+  points           Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  event Event @relation(fields: [eventId], references: [id])
+
+  @@unique([userId, eventId])
+}
+
+model Connection {
+  id                String   @id @default(uuid()) @db.Uuid
+  eventId           String   @db.Uuid
+  userA             String   @db.Uuid
+  userB             String   @db.Uuid
+  icebreakerAnswers Json?
+  contactShareA     Json?
+  contactShareB     Json?
+  createdAt         DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id])
+
+  @@index([eventId])
+  @@index([userA])
+  @@index([userB])
+}
+
+model PointsLedger {
+  id       String   @id @default(uuid()) @db.Uuid
+  userId   String   @db.Uuid
+  eventId  String   @db.Uuid
+  action   String
+  points   Int
+  ts       DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  event Event @relation(fields: [eventId], references: [id])
+
+  @@index([eventId, userId])
+  @@index([ts])
+}
+
+model Reward {
+  id          String   @id @default(uuid()) @db.Uuid
+  eventId     String   @db.Uuid
+  name        String
+  description String
+  cost        Int
+  createdAt   DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id])
+  redemptions Redemption[]
+}
+
+model Redemption {
+  id        String   @id @default(uuid()) @db.Uuid
+  rewardId  String   @db.Uuid
+  userId    String   @db.Uuid
+  eventId   String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  reward Reward @relation(fields: [rewardId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+  event  Event  @relation(fields: [eventId], references: [id])
+
+  @@index([eventId, userId])
+}

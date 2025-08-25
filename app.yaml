@@ -1,0 +1,33 @@
+spec:
+  name: sociallive-conference-api
+  services:
+    - name: api
+      http_port: 3000
+      instance_count: 1
+      instance_size_slug: professional-xs
+      routes:
+        - path: /
+      dockerfile_path: Dockerfile
+      envs:
+        - key: NODE_ENV
+          value: production
+        - key: DATABASE_URL
+          scope: RUN_TIME
+        - key: REDIS_URL
+          scope: RUN_TIME
+        - key: SUPABASE_JWKS_URL
+          scope: RUN_TIME
+        - key: SUPABASE_JWT_ISSUER
+          scope: RUN_TIME
+        - key: SUPABASE_JWT_AUDIENCE
+          scope: RUN_TIME
+        - key: SPACES_ENDPOINT
+          scope: RUN_TIME
+        - key: SPACES_REGION
+          scope: RUN_TIME
+        - key: SPACES_BUCKET
+          scope: RUN_TIME
+        - key: SPACES_KEY
+          scope: RUN_TIME
+        - key: SPACES_SECRET
+          scope: RUN_TIME
