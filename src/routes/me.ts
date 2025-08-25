@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { requireAuth } from '../middleware/auth';
-import { prisma } from '../lib/prisma';
+import { requireAuth } from '../middleware/auth.js';
+import { prisma } from '../lib/prisma.js';
 
 export const meRouter = Router();
 

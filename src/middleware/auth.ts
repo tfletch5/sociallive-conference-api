@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt, { GetPublicKeyOrSecret } from 'jsonwebtoken';
 import jwksClient from 'jwks-rsa';
-import { env, Role } from '../config/env';
-import { logger } from '../logger';
+import { env, Role } from '../config/env.js';
+import { logger } from '../logger.js';
 
 const client = jwksClient({
   jwksUri: env.SUPABASE_JWKS_URL,

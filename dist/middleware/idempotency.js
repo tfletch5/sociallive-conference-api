@@ -1,4 +1,4 @@
-import { redis } from '../lib/redis';
+import { redis } from '../lib/redis.js';
 // Simple idempotency implementation using Redis. Header: Idempotency-Key
 export async function idempotency(req, res, next) {
     if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method))
@@ -7,9 +7,14 @@ export async function idempotency(req, res, next) {
     if (!key)
         return next();
     const redisKey = `idem:${key}`;
-    const exists = await redis.exists(redisKey);
-    if (exists)
-        return res.status(409).json({ error: 'Duplicate request' });
-    await redis.set(redisKey, '1', 'EX', 60 * 10); // 10 min TTL
+    try {
+        const exists = await redis.exists(redisKey);
+        if (exists)
+            return res.status(409).json({ error: 'Duplicate request' });
+        await redis.set(redisKey, '1', 'EX', 60 * 10); // 10 min TTL
+    }
+    catch (_) {
+        // Redis unavailable; proceed without idempotency enforcement.
+    }
     next();
 }

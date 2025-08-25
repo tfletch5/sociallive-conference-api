@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import jwksClient from 'jwks-rsa';
-import { env } from '../config/env';
-import { logger } from '../logger';
+import { env } from '../config/env.js';
+import { logger } from '../logger.js';
 const client = jwksClient({
     jwksUri: env.SUPABASE_JWKS_URL,
     cache: true,

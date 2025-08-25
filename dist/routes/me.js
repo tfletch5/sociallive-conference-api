@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { requireAuth } from '../middleware/auth';
-import { prisma } from '../lib/prisma';
+import { requireAuth } from '../middleware/auth.js';
+import { prisma } from '../lib/prisma.js';
 export const meRouter = Router();
 meRouter.get('/me', requireAuth, async (req, res) => {
     const user = await prisma.user.findUnique({ where: { id: req.user.id } });

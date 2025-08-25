@@ -1,9 +1,9 @@
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
-import { api } from './routes';
-import { limiter } from './middleware/rateLimit';
-import { idempotency } from './middleware/idempotency';
+import { api } from './routes/index.js';
+import { limiter } from './middleware/rateLimit.js';
+import { idempotency } from './middleware/idempotency.js';
 
 export function createApp() {
   const app = express();

@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { redis } from '../lib/redis';
+import { redis } from '../lib/redis.js';
 
 // Simple idempotency implementation using Redis. Header: Idempotency-Key
 export async function idempotency(req: Request, res: Response, next: NextFunction) {
